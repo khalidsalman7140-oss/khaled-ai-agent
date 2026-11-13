@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 مساعد خالد سلمان الذكي المتكامل</title>
+    <meta name="description" content="وكيل ذكي احترافي للخدمات الإبداعية والرقمية - خالد سلمان">
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoi44GY44Gf44KL44GH44Kh44OzIOC4quOCqOC4gOC4uOC4vyDguI3guIPguJPguYHguLLguIIiLCJzaG9ydF9uYW1lIjoiS1NBSSIsInN0YXJ0X3VybCI6Ii8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMGYxNzJhIiwidGhlbWVfY29sb3IiOiIjNjM2NmYxIn0=">
+    <meta name="theme-color" content="#6366f1">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        /* Header */
+        header {
+            background: var(--gradient);
+            padding: 2rem 1rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Language Selector */
+        .lang-selector {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .lang-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+        
+        .lang-btn:hover, .lang-btn.active {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Services Grid */
+        .services-section {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+        
+        .services-section h2 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .service-card {
+            background: var(--bg);
+            padding: 1.2rem;
+            border-radius: 0.8rem;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .service-card .price {
+            color: var(--success);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+        }
+        
+        .service-card .desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        
+        .service-card .features {
+            list-style: none;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .service-card .features li {
+            padding: 0.2rem 0;
+        }
+        
+        .service-card .features li::before {
+            content: '✓';
+            color: var(--success);
+            margin-left: 0.5rem;
+        }
+        
+        /* Chat Container */
+        #chat-container {
+            background: var(--card);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        #chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            max-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 1rem;
+            border-radius: 1rem;
+            animation: fadeIn 0.3s ease;
+            position: relative;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message.user {
+            align-self: flex-end;
+            background: var(--gradient);
+            border-bottom-right-radius: 0.3rem;
+        }
+        
+        .message.agent {
+            align-self: flex-start;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 0.3rem;
+        }
+        
+        .message img {
+            max-width: 100%;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .message .time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+            text-align: left;
+        }
+        
+        /* Input Area */
+        #input-area {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: flex-end;
+        }
+        
+        #message-input {
+            flex: 1;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            border-radius: 0.8rem;
+            resize: none;
+            min-height: 60px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        #message-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        button {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 0.8rem;
+            background: var(--gradient);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button.secondary {
+            background: var(--bg);
+            border: 1px solid var(--border);
+        }
+        
+        button.secondary:hover {
+            background: var(--card);
+            border-color: var(--primary);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Image Preview */
+        #image-preview {
+            max-width: 100px;
+            border-radius: 0.5rem;
+            display: none;
+            border: 2px solid var(--border);
+        }
+        
+        /* Login Modal */
+        #login-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        
+        #login-modal.hidden {
+            display: none;
+        }
+        
+        .modal-content {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            max-width: 450px;
+            width: 90%;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: modalSlide 0.3s ease;
+        }
+        
+        @keyframes modalSlide {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-content h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            border-radius: 0.6rem;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* Typing Indicator */
+        .typing {
+            display: flex;
+            gap: 0.3rem;
+            padding: 1rem;
+            background: var(--bg);
+            border-radius: 1rem;
+            width: fit-content;
+        }
+        
+        .typing span {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .typing span:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--card);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            margin-top: auto;
+        }
+        
+        footer .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        footer a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Utility Classes */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 1rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .flex { display: flex; }
+        .gap-2 { gap: 0.5rem; }
+        .justify-center { justify-content: center; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .input-row { flex-direction: column; }
+            #chat-container { min-height: 400px; }
+            .message { max-width: 95%; }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🤖 مساعد خالد سلمان الذكي</h1>
+            <p>وكيل احترافي متكامل للخدمات الإبداعية والرقمية</p>
+            
+            <div class="lang-selector">
+                <button class="lang-btn active" data-lang="ar" onclick="setLanguage('ar')">
+                    🇾🇪 عربي
+                </button>
+                <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">
+                    🇬 English
+                </button>
+                <button class="lang-btn" data-lang="tr" onclick="setLanguage('tr')">
+                    🇹🇷 Türkçe
+                </button>
+            </div>
+        </header>
+        
+        <!-- Services Section -->
+        <div class="services-section">
+            <h2 id="services-title">✨ خدماتنا المتاحة</h2>
+            <div class="services-grid" id="services-grid">
+                <!-- Services will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Chat Container -->
+        <div id="chat-container">
+            <div id="chat-messages">
+                <div class="message agent">
+                    <div id="welcome-message">أهلاً وسهلاً! 👋 أنا مساعد خالد سلمان الذكي المتكامل.</div>
+                    <div class="time" id="welcome-time">الآن</div>
+                </div>
+            </div>
+            
+            <div id="input-area">
+                <textarea 
+                    id="message-input" 
+                    placeholder="اكتب رسالتك هنا... يمكنك إرسال صور أيضاً 📎"
+                    rows="2"
+                ></textarea>
+                
+                <div class="input-row">
+                    <input 
+                        type="file" 
+                        id="image-input" 
+                        accept="image/*" 
+                        style="display: none"
+                        onchange="handleImageSelect(this)"
+                    >
+                    
+                    <button type="button" class="secondary" onclick="document.getElementById('image-input').click()">
+                        📎 مرفق
+                    </button>
+                    
+                    <img id="image-preview" alt="معاينة">
+                    
+                    <button id="send-btn" onclick="sendMessage()">
+                        إرسال 🚀
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>© 2024 خالد سلمان - اليمن 🇾🇪 - جميع الحقوق محفوظة</p>
+            
+            <div class="social-links">
+                <a href="https://wa.me/967783701365" target="_blank">📱 واتساب</a>
+                <a href="https://t.me/kshskshg" target="_blank">✈️ تلجرام</a>
+                <a href="mailto:khalidsalman7140@gmail.com">📧 إيميل</a>
+                <a href="https://khalid-salman.codewords.run/about" target="_blank">🌐 المنصة</a>
+            </div>
+            
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+                وكيل ذكي يعمل بالذكاء الاصطناعي المتقدم
+            </p>
+        </footer>
+    </div>
+    
+    <!-- Login Modal -->
+    <div id="login-modal">
+        <div class="modal-content">
+            <h2>🔐 تسجيل الدخول</h2>
+            
+            <div class="form-group">
+                <label for="login-name">الاسم الكامل</label>
+                <input type="text" id="login-name" placeholder="مثال: أحمد محمد">
+            </div>
+            
+            <div class="form-group">
+                <label for="login-email">البريد الإلكتروني *</label>
+                <input type="email" id="login-email" placeholder="example@email.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="login-phone">رقم الواتساب (اختياري)</label>
+                <input type="tel" id="login-phone" placeholder="+9677XXXXXXXX">
+            </div>
+            
+            <div class="form-group">
+                <label for="login-lang">اللغة المفضلة</label>
+                <select id="login-lang">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                    <option value="tr">Türkçe</option>
+                </select>
+            </div>
+            
+            <button onclick="handleLogin()" style="width: 100%; justify-content: center;">
+                دخول / تسجيل 🎯
+            </button>
+            
+            <p class="text-center mt-2" style="font-size: 0.85rem; color: var(--text-muted);">
+                بتسجيلك توافق على <a href="#" style="color: var(--primary);">شروط الخدمة</a>
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // ================================
+        // ⚙️ Global Variables
+        // ================================
+        let currentUser = null;
+        let currentLang = localStorage.getItem('ksai_lang') || 'ar';
+        let selectedImage = null;
+        let servicesData = [];
+        
+        const API_BASE = ''; // Same domain
+        
+        // Translations
+        const TEXTS = {
+            ar: {
+                welcome: "أهلاً وسهلاً! 👋 أنا مساعد خالد سلمان الذكي المتكامل.",
+                services: "✨ خدماتنا المتاحة",
+                placeholder: "اكتب رسالتك هنا... يمكنك إرسال صور أيضاً 📎",
+                send: "إرسال 🚀",
+                attach: "📎 مرفق",
+                login: "🔐 تسجيل الدخول",
+                name: "الاسم الكامل",
+                email: "البريد الإلكتروني *",
+                phone: "رقم الواتساب (اختياري)",
+                language: "اللغة المفضلة",
+                btnLogin: "دخول / تسجيل 🎯",
+                error: "عذراً، حدث خطأ. حاول مجدداً.",
+                typing: "يكتب...",
+                price: "السعر",
+                delivery: "التسليم",
+                features: "المميزات",
+                orderNow: "اطلب الآن",
+                contact: "للتواصل",
+                thankYou: "شكراً لثقتك بخدمات خالد سلمان! 🙏"
+            },
+            en: {
+                welcome: "Welcome! 👋 I'm Khaled Salman's integrated AI assistant.",
+                services: "✨ Our Services",
+                placeholder: "Type your message... You can also send images 📎",
+                send: "Send 🚀",
+                attach: "📎 Attach",
+                login: "🔐 Login",
+                name: "Full Name",
+                email: "Email *",
+                phone: "WhatsApp (optional)",
+                language: "Preferred Language",
+                btnLogin: "Login / Register 🎯",
+                error: "Sorry, an error occurred. Try again.",
+                typing: "typing...",
+                price: "Price",
+                delivery: "Delivery",
+                features: "Features",
+                orderNow: "Order Now",
+                contact: "Contact",
+                thankYou: "Thank you for trusting Khaled Salman Services! 🙏"
+            },
+            tr: {
+                welcome: "Hoş geldiniz! 👋 Ben Khalid Salman'ın entegre AI asistanıyım.",
+                services: "✨ Hizmetlerimiz",
+                placeholder: "Mesajınızı yazın... Resim de gönderebilirsiniz 📎",
+                send: "Gönder 🚀",
+                attach: "📎 Ekle",
+                login: "🔐 Giriş",
+                name: "Tam İsim",
+                email: "E-posta *",
+                phone: "WhatsApp (isteğe bağlı)",
+                language: "Tercih Edilen Dil",
+                btnLogin: "Giriş / Kayıt 🎯",
+                error: "Üzgünüz, hata oluştu. Tekrar deneyin.",
+                typing: "yazıyor...",
+                price: "Fiyat",
+                delivery: "Teslimat",
+                features: "Özellikler",
+                orderNow: "Şimdi Sipariş Ver",
+                contact: "İletişim",
+                thankYou: "Khalid Salman Hizmetlerini tercih ettiğiniz için teşekkürler! 🙏"
+            }
+        };
+        
+        // ================================
+        // 🚀 Initialization
+        // ================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            setLanguage(currentLang);
+            await loadServices();
+            
+            // Check saved user
+            const savedUser = localStorage.getItem('ksai_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                document.getElementById('login-modal').classList.add('hidden');
+                addAgentMessage(TEXTS[currentLang].welcome);
+            }
+            
+            // Enter key to send
+            document.getElementById('message-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+        });
+        
+        // ================================
+        // 🌍 Language Management
+        // ================================
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('ksai_lang', lang);
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            // Update buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            
+            // Update texts
+            const t = TEXTS[lang];
+            document.getElementById('welcome-message').textContent = t.welcome;
+            document.getElementById('services-title').textContent = t.services;
+            document.getElementById('message-input').placeholder = t.placeholder;
+            document.getElementById('send-btn').innerHTML = t.send;
+            document.querySelector('button[onclick="document.getElementById(\'image-input\').click()"]').textContent = t.attach;
+            
+            // Reload services
+            loadServices();
+        }
+        
+        // ================================
+        // 📦 Load Services
+        // ================================
+        async function loadServices() {
+            try {
+                const response = await fetch(`${API_BASE}/api/services?language=${currentLang}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    servicesData = data.services;
+                    renderServices();
+                }
+            } catch (error) {
+                console.error('Error loading services:', error);
+                // Demo services
+                renderDemoServices();
+            }
+        }
+        
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            const t = TEXTS[currentLang];
+            
+            grid.innerHTML = servicesData.map(service => `
+                <div class="service-card" onclick="quickOrder('${service.id}')">
+                    <h3>${service.name}</h3>
+                    <div class="price">${t.price}: ${service.price_range}</div>
+                    <div class="desc">${service.description}</div>
+                    <ul class="features">
+                        ${service.features.slice(0, 3).map(f => `<li>${f}</li>`).join('')}
+                    </ul>
+                    <button style="margin-top: 1rem; width: 100%; justify-content: center;">
+                        ${t.orderNow}
+                    </button>
+                </div>
+            `).join('');
+        }
+        
+        function renderDemoServices() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = `
+                <div class="service-card">
+                    <h3>🎨 تصميم هوية بصرية</h3>
+                    <div class="price">$50-$300</div>
+                    <div class="desc">تصميم شعار احترافي متكامل</div>
+                </div>
+                <div class="service-card">
+                    <h3>🎬 فيديوهات بالذكاء الاصطناعي</h3>
+                    <div class="price">$100-$500</div>
+                    <div class="desc">إنتاج فيديوهات احترافية</div>
+                </div>
+                <div class="service-card">
+                    <h3>🎓 مشاريع تخرج</h3>
+                    <div class="price">$150-$800</div>
+                    <div class="desc">مشاريع متكاملة مع كود وتقارير</div>
+                </div>
+            `;
+        }
+        
+        // ================================
+        // 🔐 Login
+        // ================================
+        async function handleLogin() {
+            const name = document.getElementById('login-name').value.trim() || 'Guest';
+            const email = document.getElementById('login-email').value.trim();
+            const phone = document.getElementById('login-phone').value.trim();
+            const language = document.getElementById('login-lang').value;
+            
+            if (!email) {
+                alert('Email is required!');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone, language })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentUser = { id: data.user_id, ...data.user };
+                    localStorage.setItem('ksai_user', JSON.stringify(currentUser));
+                    document.getElementById('login-modal').classList.add('hidden');
+                    addAgentMessage(TEXTS[currentLang].welcome);
+                } else {
+                    alert('Login failed. Please try again.');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                // Demo mode
+                currentUser = {
+                    id: 'demo-' + Date.now(),
+                    name, email, phone, language,
+                    created_at: new Date().toISOString()
+                };
+                localStorage.setItem('ksai_user', JSON.stringify(currentUser));
+                document.getElementById('login-modal').classList.add('hidden');
+                addAgentMessage('[Demo Mode] ' + TEXTS[currentLang].welcome);
+            }
+        }
+        
+        // ================================
+        // 💬 Chat Functions
+        // ================================
+        async function sendMessage() {
+            const input = document.getElementById('message-input');
+            const message = input.value.trim();
+            
+            if (!message && !selectedImage) return;
+            if (!currentUser) {
+                alert('Please login first!');
+                return;
+            }
+            
+            // Add user message
+            addUserMessage(message, selectedImage);
+            input.value = '';
+            
+            // Clear image
+            const imageToSend = selectedImage;
+            selectedImage = null;
+            document.getElementById('image-preview').style.display = 'none';
+            document.getElementById('image-input').value = '';
+            
+            // Show typing indicator
+            const typingIndicator = showTypingIndicator();
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: currentUser.id,
+                        message: message || '[Image]',
+                        language: currentLang,
+                        image: imageToSend,
+                        context: {}
+                    })
+                });
+                
+                const data = await response.json();
+                typingIndicator.remove();
+                
+                if (data.success) {
+                    addAgentMessage(data.reply);
+                    if (data.language) setLanguage(data.language);
+                } else {
+                    addAgentMessage(TEXTS[currentLang].error);
+                }
+            } catch (error) {
+                console.error('Chat error:', error);
+                typingIndicator.remove();
+                addAgentMessage('[Demo] ' + TEXTS[currentLang].welcome);
+            }
+        }
+        
+        function quickOrder(serviceId) {
+            if (!currentUser) {
+                alert('Please login first!');
+                return;
+            }
+            
+            const service = servicesData.find(s => s.id === serviceId);
+            const message = service 
+                ? `أريد طلب خدمة: ${service.name} (${serviceId})`
+                : `أريد طلب خدمة: ${serviceId}`;
+            
+            document.getElementById('message-input').value = message;
+            sendMessage();
+        }
+        
+        // ================================
+        // 🎨 Message Display
+        // ================================
+        function addUserMessage(text, image) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'message user';
+            
+            let html = '';
+            if (text) html += `<div>${formatText(text)}</div>`;
+            if (image) html += `<img src="${image}" alt="Attached image">`;
+            html += `<div class="time">${new Date().toLocaleTimeString()}</div>`;
+            
+            div.innerHTML = html;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function addAgentMessage(text) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'message agent';
+            
+            const formatted = formatText(text);
+            div.innerHTML = `
+                <div>${formatted}</div>
+                <div class="time">${new Date().toLocaleTimeString()}</div>
+            `;
+            
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function showTypingIndicator() {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'message agent';
+            div.id = 'typing-indicator';
+            div.innerHTML = `
+                <div class="typing">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            `;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            return div;
+        }
+        
+        function formatText(text) {
+            if (!text) return '';
+            
+            // Convert URLs to links
+            text = text.replace(
+                /(https?:\/\/[^\s]+)/g, 
+                '<a href="$1" target="_blank" style="color: var(--primary);">$1</a>'
+            );
+            
+            // Convert newlines to <br>
+            text = text.replace(/\n/g, '<br>');
+            
+            return text;
+        }
+        
+        // ================================
+        // 📎 Image Handling
+        // ================================
+        function handleImageSelect(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                selectedImage = e.target.result;
+                const preview = document.getElementById('image-preview');
+                preview.src = selectedImage;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        // ================================
+        // 📱 PWA Support
+        // ================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Register service worker for offline support
+                // navigator.serviceWorker.register('/sw.js');
+            });
+        }
+        
+        // Install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            // Show install button if needed
+        });
+    </script>
+</body>
+</html>
